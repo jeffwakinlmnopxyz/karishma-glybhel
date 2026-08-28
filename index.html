@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>for Ate Bhel 💜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,500;1,600&family=Quicksand:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --deep-violet:#1c0f38;
+    --violet:#4a2172;
+    --purple:#7a3fa3;
+    --lavender:#b78ee0;
+    --pink:#ec9fce;
+    --light-pink:#ffd9ee;
+    --white:#fff8fd;
+    --ink:#2a1840;
+    --card-bg: rgba(255,255,255,0.10);
+    --card-border: rgba(255,255,255,0.22);
+    --safe-b: env(safe-area-inset-bottom, 0px);
+    --safe-t: env(safe-area-inset-top, 0px);
+  }
+
+  *{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+  html,body{
+    margin:0; padding:0;
+    height:100%;
+    overflow-x:hidden;
+    background: var(--deep-violet);
+  }
+  body{
+    font-family:'Quicksand', sans-serif;
+    color:var(--white);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3, .serif{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    margin:0;
+  }
+
+  /* ---------- desktop staging ---------- */
+  .stage{
+    min-height:100dvh;
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(236,159,206,0.25), transparent 55%),
+      radial-gradient(circle at 80% 85%, rgba(122,63,163,0.35), transparent 55%),
+      linear-gradient(160deg, #150a2b 0%, #3a1a63 32%, #6d3390 58%, #b7539f 82%, #f0a8c9 100%);
+    padding: 24px 0;
+  }
+  .phone{
+    position:relative;
+    width:100%;
+    max-width:430px;
+    min-height:100dvh;
+    margin:0 auto;
+    background:
+      radial-gradient(circle at 15% 8%, rgba(236,159,206,0.22), transparent 50%),
+      radial-gradient(circle at 85% 90%, rgba(122,63,163,0.4), transparent 50%),
+      linear-gradient(165deg, #150a2b 0%, #3a1a63 30%, #6d3390 58%, #b7539f 85%, #f0a8c9 100%);
+    overflow:hidden;
+    isolation:isolate;
+  }
+  @media (min-width:480px){
+    .phone{
+      min-height: calc(100dvh - 48px);
+      border-radius:38px;
+      box-shadow: 0 30px 80px rgba(10,4,25,0.55), 0 0 0 8px rgba(255,255,255,0.04);
+    }
+  }
+
+  /* ---------- ambient glow blobs ---------- */
+  .glow{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(50px);
+    pointer-events:none;
+    z-index:0;
+    opacity:0.55;
+  }
+  .glow.a{ width:220px; height:220px; background:var(--pink); top:6%; left:-60px; }
+  .glow.b{ width:260px; height:260px; background:var(--lavender); bottom:12%; right:-80px; }
+  .glow.c{ width:180px; height:180px; background:var(--purple); top:45%; left:60%; }
+
+  /* ---------- floating particles ---------- */
+  .particles{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:1; }
+  .p{
+    position:absolute;
+    bottom:-40px;
+    opacity:0;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp{
+    0%{ transform:translateY(0) translateX(0) rotate(0deg); opacity:0; }
+    10%{ opacity:0.7; }
+    50%{ transform:translateY(-55vh) translateX(12px) rotate(10deg); opacity:0.55;}
+    90%{ opacity:0.25; }
+    100%{ transform:translateY(-105vh) translateX(-8px) rotate(-6deg); opacity:0; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .p{ animation:none; display:none; }
+    *{ scroll-behavior:auto !important; }
+  }
+
+  /* ---------- scroll container ---------- */
+  .scroller{
+    position:relative;
+    z-index:2;
+    height:100dvh;
+    overflow-y:auto;
+    scroll-snap-type:y mandatory;
+    scroll-behavior:smooth;
+    -webkit-overflow-scrolling:touch;
+  }
+  @media (min-width:480px){
+    .scroller{ height: calc(100dvh - 48px); }
+  }
+
+  .slide{
+    min-height:100%;
+    scroll-snap-align:start;
+    scroll-snap-stop:always;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding: calc(28px + var(--safe-t)) 24px calc(120px + var(--safe-b)) 24px;
+    position:relative;
+  }
+
+  /* ---------- card ---------- */
+  .card{
+    background:var(--card-bg);
+    border:1px solid var(--card-border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius:28px;
+    padding:28px 22px;
+    box-shadow: 0 10px 40px rgba(20,8,40,0.25);
+    opacity:0;
+    transform:translateY(18px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .slide.in-view .card{ opacity:1; transform:translateY(0); }
+
+  .eyebrow{
+    font-size:0.75rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--light-pink);
+    opacity:0.85;
+    margin-bottom:10px;
+    font-weight:600;
+  }
+  .headline{
+    font-size:1.55rem;
+    line-height:1.35;
+    margin-bottom:14px;
+    color:var(--white);
+  }
+  .headline em{ font-style:italic; color:var(--light-pink); }
+  p.body-text{
+    font-size:1.02rem;
+    line-height:1.7;
+    color:rgba(255,248,253,0.92);
+    margin:0 0 14px 0;
+  }
+  p.body-text:last-child{ margin-bottom:0; }
+  .funny{ color:var(--light-pink); font-weight:600; }
+
+  /* ---------- opening screen ---------- */
+  .opening{
+    position:absolute; inset:0; z-index:5;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    padding: calc(24px + var(--safe-t)) 24px calc(24px + var(--safe-b)) 24px;
+    background: linear-gradient(165deg, #fdf6fb 0%, #f6ecfa 55%, #f3e3f5 100%);
+    transition: opacity 0.7s ease, visibility 0.7s;
+  }
+  .opening.hide,
+  .opening:target{ opacity:0; visibility:hidden; pointer-events:none; }
+
+  .mail-text{
+    font-family:'Permanent Marker', cursive;
+    font-weight:400;
+    color:#3a1f52;
+    line-height:1.3;
+  }
+  .mail-title{ font-size:1.6rem; margin-bottom:18px; }
+  .mail-sub{ font-size:1.15rem; margin-top:18px; max-width:260px; }
+
+  .envelope-btn{
+    appearance:none;
+    background:none;
+    border:none;
+    padding:6px;
+    display:inline-flex;
+    align-items:center; justify-content:center;
+    cursor:pointer;
+    touch-action:manipulation;
+  }
+  .envelope-svg{
+    width:150px;
+    height:auto;
+    animation: envelopeFloat 2.6s ease-in-out infinite;
+    transition: transform 0.45s cubic-bezier(.34,1.56,.64,1);
+    transform-origin:center bottom;
+  }
+  @keyframes envelopeFloat{
+    0%,100%{ transform:translateY(0) rotate(-2deg); }
+    50%{ transform:translateY(-6px) rotate(2deg); }
+  }
+  .opening.opening-anim .envelope-svg{
+    animation:none;
+    transform: scale(1.12) rotate(0deg);
+  }
+  .flap{ transition: transform 0.5s ease; transform-origin: 110px 70px; }
+  .opening.opening-anim .flap{ transform: translateY(-14px) scaleY(0.85); }
+  .letter{ transition: transform 0.5s ease 0.05s; }
+  .opening.opening-anim .letter{ transform: translateY(-10px); }
+  @media (prefers-reduced-motion: reduce){
+    .envelope-svg{ animation:none; }
+  }
+
+  .tap-hint{
+    font-family:'Quicksand', sans-serif;
+    font-size:0.85rem;
+    color:rgba(107,63,163,0.55);
+    margin-top:22px;
+  }
+
+  .btn{
+    appearance:none; border:none;
+    font-family:'Quicksand', sans-serif;
+    font-weight:700;
+    font-size:1.02rem;
+    color:var(--ink);
+    background: linear-gradient(135deg, var(--light-pink), #fff);
+    padding:16px 30px;
+    border-radius:999px;
+    min-height:52px;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    box-shadow: 0 8px 26px rgba(236,159,206,0.4);
+    cursor:pointer;
+    touch-action:manipulation;
+  }
+  .btn:active{ transform:scale(0.97); }
+  .btn.pulse{ animation:pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse{
+    0%,100%{ box-shadow:0 8px 26px rgba(236,159,206,0.4); transform:scale(1); }
+    50%{ box-shadow:0 10px 34px rgba(236,159,206,0.65); transform:scale(1.035); }
+  }
+  @media (prefers-reduced-motion: reduce){ .btn.pulse{ animation:none; } }
+
+  .btn.secondary{
+    background:rgba(255,255,255,0.12);
+    color:var(--white);
+    border:1px solid rgba(255,255,255,0.35);
+    box-shadow:none;
+  }
+  .btn.ghost{
+    background:transparent;
+    color:var(--light-pink);
+    border:1.5px solid rgba(255,217,238,0.55);
+    box-shadow:none;
+  }
+  .btn[disabled]{ opacity:0.5; }
+
+  /* ---------- nav / progress ---------- */
+  .bottom-nav{
+    position:absolute;
+    left:0; right:0; bottom:0;
+    z-index:6;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+    padding: 14px 24px calc(16px + var(--safe-b)) 24px;
+    background: linear-gradient(to top, rgba(20,10,40,0.55), rgba(20,10,40,0));
+    pointer-events:none;
+  }
+  .dots{ display:flex; gap:7px; pointer-events:auto; }
+  .dot{ width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,0.35); transition:all 0.3s ease; }
+  .dot.active{ background:var(--light-pink); width:18px; border-radius:4px; }
+  .counter{ font-size:0.75rem; letter-spacing:0.05em; color:rgba(255,255,255,0.6); }
+
+  /* ---------- July 1 eyes animation ---------- */
+  .eyes-wrap{ text-align:center; font-size:2.6rem; margin:6px 0 16px 0; }
+  .eyes-wrap span{ display:inline-block; animation:peek 1.8s ease-in-out infinite; }
+  @keyframes peek{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-6px);} }
+  @media (prefers-reduced-motion: reduce){ .eyes-wrap span{ animation:none; } }
+
+  /* ---------- everything-she-does grid ---------- */
+  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0; }
+  .grid-item{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.18);
+    border-radius:18px;
+    padding:16px 10px;
+    text-align:center;
+  }
+  .grid-item .emoji{ font-size:1.8rem; display:block; margin-bottom:6px; }
+  .grid-item .label{ font-size:0.85rem; font-weight:600; color:var(--light-pink); }
+
+  /* ---------- the question slide ---------- */
+  .question-card{ text-align:center; }
+  .question-card .big{ font-size:1.8rem; margin:10px 0 6px 0; }
+  .respect-list{ text-align:left; margin:16px 0; padding:0; list-style:none; }
+  .respect-list li{
+    font-size:0.95rem; line-height:1.6; color:rgba(255,248,253,0.9);
+    padding-left:22px; position:relative; margin-bottom:8px;
+  }
+  .respect-list li::before{ content:"♡"; position:absolute; left:0; top:0; color:var(--light-pink); }
+  .answer-row{ display:flex; gap:12px; margin-top:20px; }
+  .answer-row .btn{ flex:1; }
+
+  /* ---------- final screen ---------- */
+  .final{
+    position:fixed; inset:0; z-index:10;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:32px;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(236,159,206,0.32), transparent 55%),
+      radial-gradient(circle at 70% 80%, rgba(122,63,163,0.5), transparent 55%),
+      linear-gradient(165deg, #150a2b 0%, #3a1a63 30%, #6d3390 58%, #b7539f 85%, #f0a8c9 100%);
+    opacity:0; visibility:hidden; transition:opacity 0.9s ease, visibility 0.9s;
+  }
+  .final.show{ opacity:1; visibility:visible; }
+  .final-line{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:1.5rem;
+    margin-bottom:16px;
+    opacity:0;
+    transform:translateY(10px);
+    transition:opacity 0.8s ease, transform 0.8s ease;
+    max-width:300px;
+  }
+  .final-line.show{ opacity:1; transform:translateY(0); }
+  .final-sub{
+    font-family:'Quicksand', sans-serif; font-style:normal;
+    font-size:0.95rem; color:rgba(255,248,253,0.75); margin-top:24px; max-width:280px;
+    opacity:0; transition:opacity 1s ease;
+  }
+  .final-sub.show{ opacity:1; }
+  .final .heart-big{ font-size:2.2rem; margin-bottom:18px; opacity:0; transition:opacity 1s ease;}
+  .final .heart-big.show{ opacity:1; }
+
+  .final .p{ z-index:0; }
+
+  .scroll-hint{
+    position:absolute; bottom:14px; left:50%; transform:translateX(-50%);
+    font-size:0.7rem; color:rgba(255,255,255,0.55); letter-spacing:0.08em;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="phone" id="phone">
+
+    <div class="glow a"></div>
+    <div class="glow b"></div>
+    <div class="glow c"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- OPENING SCREEN -->
+    <div class="opening" id="opening">
+      <h1 class="mail-text mail-title">Hi Ate Bhel</h1>
+
+      <a class="envelope-btn" id="openBtn" href="#opening" role="button" aria-label="Open message">
+        <svg class="envelope-svg" viewBox="0 0 220 180" xmlns="http://www.w3.org/2000/svg">
+          <g transform="rotate(-6 110 90)">
+            <g class="letter">
+              <rect x="55" y="14" width="110" height="92" rx="8" fill="#fff8fd" stroke="#6b3fa0" stroke-width="3"/>
+              <line x1="70" y1="36" x2="150" y2="36" stroke="#b78ee0" stroke-width="3" stroke-linecap="round"/>
+              <line x1="70" y1="52" x2="150" y2="52" stroke="#b78ee0" stroke-width="3" stroke-linecap="round"/>
+              <line x1="70" y1="68" x2="118" y2="68" stroke="#b78ee0" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <path d="M20 70 L200 70 L200 165 L20 165 Z" fill="#f0cdea" stroke="#6b3fa0" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/>
+            <g class="flap">
+              <path d="M20 70 L110 132 L200 70 Z" fill="#e6a9db" stroke="#6b3fa0" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/>
+              <path d="M110 120 c-6,-8 -19,-4 -19,5 c0,8 12,14 19,21 c7,-7 19,-13 19,-21 c0,-9 -13,-13 -19,-5 Z" fill="#ec5f9a" stroke="#6b3fa0" stroke-width="2"/>
+            </g>
+          </g>
+        </svg>
+      </a>
+
+      <p class="mail-text mail-sub">There's something<br>I wanna tell you</p>
+      <p class="tap-hint">tap the envelope to open it</p>
+    </div>
+
+    <!-- SCROLLING STORY -->
+    <div class="scroller" id="scroller">
+
+      <!-- 1 -->
+      <section class="slide" data-i="1">
+        <div class="card">
+          <h2 class="headline">There's actually something I've been wanting to tell you.</h2>
+          <p class="body-text">I've been wanting to tell you this for a while now, and I think it's finally time that I say it instead of keeping it to myself.</p>
+        </div>
+      </section>
+
+      <!-- 2 -->
+      <section class="slide" data-i="2">
+        <div class="card">
+          <h2 class="headline">I really have <em>a crush</em> on you.</h2>
+          <p class="body-text">Like, genuinely. I like you so much.</p>
+          <p class="body-text">You might be wondering, "Why?" or "When did this even happen?" And honestly, I don't even know how to explain it perfectly.</p>
+        </div>
+      </section>
+
+      <!-- 3 -->
+      <section class="slide" data-i="3">
+        <div class="card">
+          <h2 class="headline">The first time I met you.</h2>
+          <p class="body-text">It started from the very first time I met you. There was just this feeling inside me, like something suddenly sparked.</p>
+          <p class="body-text">I know it might be hard to explain, but that's genuinely how it felt for me. There was something about you that caught my attention in a way I couldn't really explain.</p>
+        </div>
+      </section>
+
+      <!-- 4 -->
+      <section class="slide" data-i="4">
+        <div class="card">
+          <h2 class="headline">Honestly, I was at a really low point.</h2>
+          <p class="body-text">I didn't feel like I had much motivation or energy for anything. But then I met you, and somehow, things started feeling a little lighter.</p>
+          <p class="body-text">I don't even think you realized it, but just meeting you gave me this weird little spark that made me feel better. You made me feel like there was still something good to be excited about.</p>
+        </div>
+      </section>
+
+      <!-- 5 -->
+      <section class="slide" data-i="5">
+        <div class="card">
+          <div class="eyes-wrap"><span>👀</span></div>
+          <h2 class="headline">Okay, funny story.</h2>
+          <p class="body-text">On July 1 when we were eating, I kept staring at you. HAHAHAHAHA. I was literally just looking at you and thinking, "Why is there really something about this girl?"</p>
+          <p class="body-text">I couldn't understand why I kept wanting to look at you. And the more I got to know you, the more I realized that maybe it wasn't just some random feeling.</p>
+        </div>
+      </section>
+
+      <!-- 6 -->
+      <section class="slide" data-i="6">
+        <div class="card">
+          <h2 class="headline">You're genuinely <em>gorgeous</em>.</h2>
+          <p class="body-text">I know saying "you're beautiful" is such a simple thing, but I honestly think it doesn't fully explain it. There's just something about you that makes you stand out — the way you carry yourself, the way you smile, the energy you have.</p>
+          <p class="body-text">But the more I got to know you, the more I realized that your appearance is honestly just one small part of why I like you.</p>
+        </div>
+      </section>
+
+      <!-- 7 -->
+      <section class="slide" data-i="7">
+        <div class="card">
+          <h2 class="headline">You're so fun to be around.</h2>
+          <p class="body-text">You have this silly and funny side that makes you really enjoyable to be around. You can be so unserious sometimes HAHAHAHAHAHAHAHAHA, and I genuinely like that about you.</p>
+          <p class="body-text">You have this witty personality where even the way you say things makes conversations more interesting. I don't know how you do it, but you make an environment feel lighter just by being yourself.</p>
+        </div>
+      </section>
+
+      <!-- 8 -->
+      <section class="slide" data-i="8">
+        <div class="card">
+          <h2 class="headline">You're one of the most caring people I know.</h2>
+          <p class="body-text">I notice the way you treat the people around you, and I really admire that about you. You genuinely care about other people, and I think that's something really special.</p>
+          <p class="body-text">I know you sometimes have a hard time saying no when someone asks you for help. You'd rather help someone than see them struggle, even if it means putting more on your own plate — but I also know that keeps you tired and burnt out.</p>
+        </div>
+      </section>
+
+      <!-- 9 -->
+      <section class="slide" data-i="9">
+        <div class="card">
+          <h2 class="headline">You're allowed to rest.</h2>
+          <p class="body-text">You don't always have to say yes to everyone. You're allowed to say no. You're allowed to choose yourself sometimes too.</p>
+          <p class="body-text">You have such a good heart that sometimes I feel like you forget to save some of that kindness for yourself. Saying no doesn't make you a bad person — you can still care about people without carrying everything for them.</p>
+        </div>
+      </section>
+
+      <!-- 10 -->
+      <section class="slide" data-i="10">
+        <div class="card">
+          <h2 class="headline">You're honestly so smart.</h2>
+          <p class="body-text">You're an academic achiever, hardworking, and you clearly put effort into the things you want to accomplish. What I really like is that you're not only smart in the school way.</p>
+          <p class="body-text">You're also really resourceful and creative. You're <em>madiskarte</em>. You know how to think for yourself and figure things out, and I think that's really impressive.</p>
+        </div>
+      </section>
+
+      <!-- 11 -->
+      <section class="slide" data-i="11">
+        <div class="card">
+          <h2 class="headline">You actually made me want to do better.</h2>
+          <p class="body-text">Seeing you do well academically motivated me to take my studies more seriously. Seeing how capable you are made me think I should push myself and do my best too.</p>
+          <p class="body-text"><span class="funny">If only I didn't get late for the first subject HAHAHAHAHAHA</span>, but seriously, you really do inspire me.</p>
+        </div>
+      </section>
+
+      <!-- 12 -->
+      <section class="slide" data-i="12">
+        <div class="card">
+          <h2 class="headline">Like, how do you even manage all of this?</h2>
+          <div class="grid">
+            <div class="grid-item"><span class="emoji">🏃</span><span class="label">Athlete</span></div>
+            <div class="grid-item"><span class="emoji">💃</span><span class="label">Dancer</span></div>
+            <div class="grid-item"><span class="emoji">🥁</span><span class="label">Marching Band</span></div>
+            <div class="grid-item"><span class="emoji">👑</span><span class="label">Leader</span></div>
+            <div class="grid-item" style="grid-column:1 / -1;"><span class="emoji">📚</span><span class="label">Academic Achiever</span></div>
+          </div>
+          <p class="body-text">You're not just someone who's good at academics either — you're an athlete, a dancer, and a marching band member, sauna nya karon kay athlete gihapon. Like bro, how do you even do all that? HAHAHAHAHAHAA <span class="funny">paloa jud oi.</span></p>
+        </div>
+      </section>
+
+      <!-- 13 -->
+      <section class="slide" data-i="13">
+        <div class="card">
+          <h2 class="headline">And a leader on top of everything.</h2>
+          <p class="body-text">Being a leader isn't just about being in front of people or having a position. It's about being responsible, working with other people, and being willing to put effort into something bigger than yourself.</p>
+          <p class="body-text">From what I've seen from you, you really have that side of you.</p>
+        </div>
+      </section>
+
+      <!-- 14 -->
+      <section class="slide" data-i="14">
+        <div class="card">
+          <h2 class="headline">You're also just&hellip; you.</h2>
+          <p class="body-text">You like listening to music, eating good food, hanging out, and just enjoying moments. Despite everything you're capable of doing, you're still able to appreciate the little things.</p>
+          <p class="body-text">You're not just an academic achiever, athlete, dancer, and leader. You're also just Glybhel, someone who can laugh at stupid things and have fun. I think that's what makes you feel more real and genuine to me.</p>
+        </div>
+      </section>
+
+      <!-- 15 -->
+      <section class="slide" data-i="15">
+        <div class="card">
+          <h2 class="headline">You don't easily give up.</h2>
+          <p class="body-text">Another thing I admire about you is how strong and determined you are. You keep going even when things aren't easy, and you put effort into the things that matter to you.</p>
+          <p class="body-text">Your strength isn't only shown through the things you've achieved — it's also shown through how you keep moving forward when things get challenging.</p>
+        </div>
+      </section>
+
+      <!-- 16 -->
+      <section class="slide" data-i="16">
+        <div class="card">
+          <h2 class="headline">All of this is why I like you so much.</h2>
+          <p class="body-text">You might also know me as someone who's very silly and unserious HAHAHAHAHA. I can be loud, annoying, and completely chaotic sometimes — but I'm not always like that. I can actually be serious when something matters to me.</p>
+          <p class="body-text">And honestly, there's really something about you that brings that side of me out. You make me want to be better, and I don't even have to force myself to feel that way.</p>
+        </div>
+      </section>
+
+      <!-- 17 -->
+      <section class="slide" data-i="17">
+        <div class="card">
+          <h2 class="headline">It's not just one thing.</h2>
+          <p class="body-text">It's not just because you're gorgeous. Not just because you're smart, funny, or talented. It's because when I look at you as a whole person, I see someone kind, funny, intelligent, hardworking, caring, determined, and genuinely fun to be around.</p>
+          <p class="body-text">And somehow, that person became someone really special to me.</p>
+        </div>
+      </section>
+
+      <!-- 18 -->
+      <section class="slide" data-i="18">
+        <div class="card">
+          <h2 class="headline">You didn't have to do anything special.</h2>
+          <p class="body-text">You were just being yourself, and somehow, that was enough to make me feel something. You made me feel lighter during a time when I really needed something to make life feel a little better.</p>
+          <p class="body-text">You motivated me. You gave me something to look forward to. Sometimes a person can enter your life without even knowing how much of an impact they're having on you.</p>
+        </div>
+      </section>
+
+      <!-- 19 -->
+      <section class="slide" data-i="19">
+        <div class="card">
+          <h2 class="headline">I don't want you to feel pressured.</h2>
+          <p class="body-text">I'm not saying any of this because I expect you to immediately feel the same way. I just really wanted you to know what I've been feeling.</p>
+          <p class="body-text">I'd rather be honest with you than keep pretending you're just another person to me — when, honestly, you're not. You've become someone really special to me, and I'm genuinely grateful I met you.</p>
+        </div>
+      </section>
+
+      <!-- 20 -->
+      <section class="slide" data-i="20">
+        <div class="card" style="text-align:center;">
+          <h2 class="headline">I really like you.</h2>
+          <p class="body-text" style="font-size:1.1rem;">Like, a lot.</p>
+          <p class="body-text" style="font-size:1.1rem;">And I have a really, really big crush on you.</p>
+        </div>
+      </section>
+
+      <!-- 21 -->
+      <section class="slide" data-i="21">
+        <div class="card">
+          <h2 class="headline">There's actually one more thing I want to ask you.</h2>
+          <p class="body-text">If you're comfortable with it&hellip; may I court you?</p>
+          <p class="body-text">I've honestly thought about whether I should ask this, because I don't want you to feel pressured or feel like you have to say yes just because I confessed to you. That's really not what I want. I'm asking because I genuinely want the chance to pursue you and get to know you even more.</p>
+        </div>
+      </section>
+
+      <!-- 22 -->
+      <section class="slide" data-i="22">
+        <div class="card">
+          <h2 class="headline">I want to know the real you.</h2>
+          <p class="body-text">I don't want to just tell you I like you and expect everything to happen right away. If you allow me to court you, I want to take my time and show you that what I feel is genuine.</p>
+          <p class="body-text">I want to get to know the little things — what you like, what makes you happy, what stresses you out, your goals, your dreams, even your random thoughts.</p>
+        </div>
+      </section>
+
+      <!-- 23 -->
+      <section class="slide" data-i="23">
+        <div class="card">
+          <h2 class="headline">I don't expect you to like me back right away.</h2>
+          <p class="body-text">Feelings can't be forced, and I would never want you to feel like you have to return mine just because I like you. If you need time to think about it, take all the time you need.</p>
+          <p class="body-text">I'd rather you give me an honest answer when you're ready than feel pressured to answer me right away.</p>
+        </div>
+      </section>
+
+      <!-- 24 -->
+      <section class="slide" data-i="24">
+        <div class="card">
+          <h2 class="headline">I just want the chance.</h2>
+          <p class="body-text">I don't want to rush you into anything or make you feel uncomfortable. I just want the chance to be someone who can support you, make you laugh, listen to you when you need someone, and be there for you while we get to know each other better.</p>
+        </div>
+      </section>
+
+      <!-- 25 -->
+      <section class="slide" data-i="25">
+        <div class="card">
+          <h2 class="headline">HAHAHAHAHA I know.</h2>
+          <p class="body-text">You already know I can be very silly, loud, annoying, and unserious. There are definitely things I still need to improve about myself.</p>
+          <p class="body-text">But I want you to know that when it comes to someone I genuinely care about, I'm willing to put in the effort.</p>
+        </div>
+      </section>
+
+      <!-- 26 -->
+      <section class="slide" data-i="26">
+        <div class="card">
+          <h2 class="headline">It's not just because you're gorgeous.</h2>
+          <p class="body-text">Even though you really are. I want to court you because I genuinely admire who you are as a person — your kindness, your intelligence, your determination, your talents, your humor, your good heart, and the way you treat the people you care about.</p>
+          <p class="body-text">And if you give me the chance, I want to show you that I'm serious about getting to know you.</p>
+        </div>
+      </section>
+
+      <!-- 27 -->
+      <section class="slide" data-i="27">
+        <div class="card">
+          <h2 class="headline">I'll genuinely respect it.</h2>
+          <p class="body-text">I'm not going to get angry at you or make you feel bad for it. Your feelings are your feelings, and I'd rather have you be honest with me than say yes just because you're scared of hurting me.</p>
+          <p class="body-text">I'd rather be honest and take the chance than spend my time wondering what could have happened if I never told you how I felt.</p>
+        </div>
+      </section>
+
+      <!-- 28 -->
+      <section class="slide" data-i="28">
+        <div class="card">
+          <h2 class="headline">Honestly, I'd be really happy.</h2>
+          <p class="body-text">I'd be grateful for the chance to pursue you properly. I don't know exactly where it would lead, and I don't want to make huge promises about the future when we're still figuring things out.</p>
+          <p class="body-text">I just know that you're someone I genuinely want to pursue, someone I want to know better, and someone I'm willing to make an effort for.</p>
+        </div>
+      </section>
+
+      <!-- 29 -->
+      <section class="slide" data-i="29">
+        <div class="card">
+          <h2 class="headline">Whatever happens, I hope it's not weird.</h2>
+          <p class="body-text">I still want to talk to you, laugh with you, joke around with you, support you, and be there for you like I always do. I just wanted you to know the truth about how I feel.</p>
+          <p class="body-text">And honestly, I guess you're worth saying all of this to.</p>
+        </div>
+      </section>
+
+      <!-- 30 - THE QUESTION -->
+      <section class="slide" data-i="30">
+        <div class="card question-card">
+          <h2 class="headline">Hi, Ate Bhel. I like you. A lot.</h2>
+          <div id="questionReveal">
+            <button class="btn secondary" id="revealBtn">Show me 🙈</button>
+          </div>
+          <div id="questionContent" style="display:none;">
+            <p class="body-text" style="text-align:left;">And I hope you know that every single thing I said here is genuine.</p>
+            <p class="big serif"><em>May I court you? 💗</em></p>
+            <ul class="respect-list">
+              <li>You don't have to answer immediately — take your time.</li>
+              <li>I don't expect you to feel the same way right away.</li>
+              <li>Whatever you feel is valid, and I respect it fully.</li>
+              <li>If it's a no, I'll genuinely respect that too, no hard feelings.</li>
+              <li>I don't want you to feel pressured by any of this. This is just me being honest with you.</li>
+            </ul>
+            <div class="answer-row">
+              <button class="btn" id="yesBtn">Yes 💜</button>
+              <button class="btn ghost" id="noBtn">Not right now</button>
+            </div>
+            <div style="margin-top:12px;">
+              <button class="btn ghost" id="timeBtn" style="width:100%;">I need time to think</button>
+            </div>
+          </div>
+        </div>
+        <div class="scroll-hint" id="endHint" style="display:none;">tap an answer above ☝️</div>
+      </section>
+
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <div class="bottom-nav" id="bottomNav">
+      <div class="dots" id="dots"></div>
+      <div class="counter" id="counter">1 / 30</div>
+    </div>
+
+    <!-- FINAL SCREEN -->
+    <div class="final" id="final">
+      <div class="particles" id="particlesFinal"></div>
+      <div class="heart-big" id="fHeart">💜</div>
+      <p class="final-line serif" id="fLine1">Hi, Ate Bhel.</p>
+      <p class="final-line serif" id="fLine2">I like you.</p>
+      <p class="final-line serif" id="fLine3">A lot.</p>
+      <p class="final-line serif" id="fLine4">And I hope you know that every single thing I said here is genuine.</p>
+      <p class="final-line serif" id="fLine5" style="font-size:1.7rem;">May I court you? 💗</p>
+      <p class="final-sub" id="fSub">Whatever your answer is, thank you for taking the time to read all of this.</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- particles ----------
+  function spawnParticles(containerId, count){
+    var container = document.getElementById(containerId);
+    if(!container || reduceMotion) return;
+    var symbols = ['💜','✨','💗','⭐','♡'];
+    for(var i=0;i<count;i++){
+      var el = document.createElement('span');
+      el.className = 'p';
+      el.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+      el.style.left = Math.random()*90 + '%';
+      el.style.fontSize = (10 + Math.random()*14) + 'px';
+      el.style.animationDuration = (9 + Math.random()*8) + 's';
+      el.style.animationDelay = (Math.random()*8) + 's';
+      container.appendChild(el);
+    }
+  }
+  // floating stickers removed per request — keeping only the ambient blurred glow
+
+  // ---------- opening ----------
+  var opening = document.getElementById('opening');
+  var openBtn = document.getElementById('openBtn');
+  openBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    opening.classList.add('opening-anim');
+    setTimeout(function(){
+      opening.classList.add('hide');
+    }, reduceMotion ? 0 : 600);
+  });
+
+  // ---------- slides / progress ----------
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var scroller = document.getElementById('scroller');
+  var dotsWrap = document.getElementById('dots');
+  var counter = document.getElementById('counter');
+  var bottomNav = document.getElementById('bottomNav');
+
+  slides.forEach(function(s, idx){
+    var d = document.createElement('div');
+    d.className = 'dot' + (idx===0 ? ' active' : '');
+    dotsWrap.appendChild(d);
+  });
+  var dots = Array.prototype.slice.call(dotsWrap.children);
+
+  var currentIndex = 0;
+
+  function setActive(idx){
+    currentIndex = idx;
+    dots.forEach(function(d,i){ d.classList.toggle('active', i===idx); });
+    counter.textContent = (idx+1) + ' / ' + total;
+  }
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting && entry.intersectionRatio > 0.55){
+        entry.target.classList.add('in-view');
+        var idx = parseInt(entry.target.getAttribute('data-i'),10) - 1;
+        setActive(idx);
+      }
+    });
+  }, { root: scroller, threshold: [0.55] });
+
+  slides.forEach(function(s){ io.observe(s); });
+
+  // ---------- the question ----------
+  var revealBtn = document.getElementById('revealBtn');
+  var questionReveal = document.getElementById('questionReveal');
+  var questionContent = document.getElementById('questionContent');
+  var endHint = document.getElementById('endHint');
+
+  revealBtn.addEventListener('click', function(){
+    questionReveal.style.display = 'none';
+    questionContent.style.display = 'block';
+    endHint.style.display = 'block';
+    bottomNav.style.display = 'none';
+  });
+
+  // ---------- final screen ----------
+  var finalScreen = document.getElementById('final');
+  var fLine5 = document.getElementById('fLine5');
+  var fSub = document.getElementById('fSub');
+  var answer = null;
+
+  var responses = {
+    yes: {
+      line5: 'Wait, really? 🥹💜',
+      sub: "Okay I'm actually smiling so hard right now. Thank you for saying yes, I promise I won't waste it. I just want to get to know you more, slowly, and see where this goes. Thank you for reading all of this."
+    },
+    no: {
+      line5: 'Okay 💜',
+      sub: "Thank you for being honest with me, that actually means a lot. I'm still really glad I got to tell you all of this instead of keeping it to myself. I hope things don't feel weird between us, I still want to be around you the same way I always am. Thank you for reading all of this."
+    },
+    time: {
+      line5: 'Take your time 💜',
+      sub: "Seriously, no pressure at all. Answer whenever you're actually ready, even if that's a while from now. Thank you for reading all of this, and for letting me say it properly instead of just texting it."
+    }
+  };
+
+  function goFinal(ans){
+    answer = ans;
+    var r = responses[ans] || responses.time;
+    fLine5.textContent = r.line5;
+    fSub.textContent = r.sub;
+    finalScreen.classList.add('show');
+    var lines = ['fHeart','fLine1','fLine2','fLine3','fLine4','fLine5','fSub'];
+    lines.forEach(function(id, i){
+      setTimeout(function(){
+        document.getElementById(id).classList.add('show');
+      }, reduceMotion ? 0 : 500 + i*900);
+    });
+  }
+
+  document.getElementById('yesBtn').addEventListener('click', function(){ goFinal('yes'); });
+  document.getElementById('noBtn').addEventListener('click', function(){ goFinal('no'); });
+  document.getElementById('timeBtn').addEventListener('click', function(){ goFinal('time'); });
+
+})();
+</script>
+</body>
+</html>
